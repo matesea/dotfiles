@@ -1,32 +1,35 @@
 local opt = vim.opt -- global options
-local g = vim.g     -- global variable
+local g = vim.g -- global variable
 local fn = vim.fn
 local cmd = vim.cmd
 
 -- disable built-in plugins
-local disabled_built_ins = {
-    "netrw",
-    "netrwPlugin",
-    "netrwSettings",
-    "netrwFileHandlers",
-    "gzip",
-    "zip",
-    "zipPlugin",
-    "tar",
-    "tarPlugin",
-    "getscript",
-    "getscriptPlugin",
-    "vimball",
-    "vimballPlugin",
-    "2html_plugin",
-    "logipat",
-    "rrhelper",
-    "spellfile_plugin",
-    "matchit",
-}
-
-for _, plugin in pairs(disabled_built_ins) do
-    g["loaded_" .. plugin] = 1
+for _, plugin in pairs({
+	"netrw",
+	"netrwPlugin",
+	"netrwSettings",
+	"netrwFileHandlers",
+	"gzip",
+	"zip",
+	"zipPlugin",
+	"tar",
+	"tarPlugin",
+	"getscript",
+	"getscriptPlugin",
+	"vimball",
+	"vimballPlugin",
+	"2html_plugin",
+	"logipat",
+	"rrhelper",
+	"spellfile_plugin",
+	"matchit",
+	"matchparen",
+    "node_provider",
+    "ruby_provider",
+    "perl_provider",
+    "python3_provider",
+}) do
+	g["loaded_" .. plugin] = 1
 end
 
 -- local wopt = vim.wo -- window-local options
@@ -49,10 +52,10 @@ opt.signcolumn = "yes"
 
 -- iwhite: ignore changes in amount of white space
 opt.diffopt:append({
-    "iwhite",
-    "indent-heuristic",
-    "algorithm:patience",
-    "context:999999",
+	"iwhite",
+	"indent-heuristic",
+	"algorithm:patience",
+	"context:999999",
 })
 
 -- less window redraw to speed up
@@ -74,7 +77,6 @@ cmd([[
 -- A popup menu offers word completion choices that may include struct and class members, system functions
 opt.ofu = "syntaxcomplete#Completion"
 
-opt.cmdheight = 0
 opt.hidden = true
 opt.whichwrap:append("<,>,h,l")
 opt.magic = true
@@ -89,9 +91,9 @@ opt.visualbell = false
 
 opt.timeout = true
 opt.ttimeout = true
-opt.timeoutlen = 300  -- Time out on mappings
-opt.ttimeoutlen = 10  -- Time out on key codes
-opt.updatetime = 250  -- idle time to write swap and trigger CursorHold
+opt.timeoutlen = 300 -- Time out on mappings
+opt.ttimeoutlen = 10 -- Time out on key codes
+opt.updatetime = 250 -- idle time to write swap and trigger CursorHold
 opt.redrawtime = 2000 -- time in milliseconds for stopping display redraw
 
 -- Configure how new splits should be opened
@@ -113,7 +115,7 @@ vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 vim.o.inccommand = "split"
 
 if vim.fn.has("nvim-0.11") == 1 then
-    opt.tabclose:append({ "uselast" })
+	opt.tabclose:append({ "uselast" })
 end
 
 opt.encoding = "utf8"
@@ -152,20 +154,15 @@ opt.foldlevel = 100
 
 -- setup grep parameters and format
 if fn.executable("rg") == 1 then
-    opt.grepprg = "rg -S --vimgrep --no-heading --no-column"
-    opt.grepformat = "%f:%l:%c:%m,%f:%l:%m"
+	opt.grepprg = "rg -S --vimgrep --no-heading --no-column"
+	opt.grepformat = "%f:%l:%c:%m,%f:%l:%m"
 else
-    opt.grepprg = "grep -nH"
+	opt.grepprg = "grep -nH"
 end
 
 -- setup terminal colors
 cmd("set t_Co=256")
 opt.termguicolors = true
-
-g.loaded_perl_provider = 0
-g.loaded_python3_provider = 0
-g.loaded_ruby_provider = 0
-g.loaded_node_provider = 0
 
 --[[
   ShDa (viminfo for vim): session data history
@@ -187,53 +184,57 @@ g.loaded_node_provider = 0
 ]]
 vim.o.shada = [[!,'10000,<0,s100,h]]
 
+-- global variable with source code filetype
+FiletypeCode = { "c", "h", "S", "cpp", "python", "vim", "sh", "lua", "java" }
+FiletypeLSP= { "python", "vim", "lua" }
+
 if vim.fn.has("nvim-0.12") == 1 then
-    -- For floating cmdline and messages
-    require("vim._core.ui2").enable({
-        enable = true,
-        msg = {
-            targets = {
-                [""] = "msg",
-                empty = "cmd",
-                bufwrite = "msg",
-                confirm = "cmd",
-                emsg = "pager",
-                echo = "msg",
-                echomsg = "msg",
-                echoerr = "pager",
-                completion = "cmd",
-                list_cmd = "pager",
-                lua_error = "pager",
-                lua_print = "msg",
-                progress = "pager",
-                rpc_error = "pager",
-                quickfix = "msg",
-                search_cmd = "cmd",
-                search_count = "cmd",
-                shell_cmd = "pager",
-                shell_err = "pager",
-                shell_out = "pager",
-                shell_ret = "msg",
-                undo = "msg",
-                verbose = "pager",
-                wildlist = "cmd",
-                wmsg = "msg",
-                typed_cmd = "cmd",
-            },
-            cmd = { height = 0.5 },
-            dialog = { height = 0.5 },
-            msg = { height = 0.3, timeout = 5000 },
-            pager = { height = 0.5 },
-        },
-    })
+	-- For floating cmdline and messages
+	require("vim._core.ui2").enable({
+		enable = true,
+		msg = {
+			targets = {
+				[""] = "msg",
+				empty = "cmd",
+				bufwrite = "msg",
+				confirm = "cmd",
+				emsg = "pager",
+				echo = "msg",
+				echomsg = "msg",
+				echoerr = "pager",
+				completion = "cmd",
+				list_cmd = "pager",
+				lua_error = "pager",
+				lua_print = "msg",
+				progress = "pager",
+				rpc_error = "pager",
+				quickfix = "msg",
+				search_cmd = "cmd",
+				search_count = "cmd",
+				shell_cmd = "pager",
+				shell_err = "pager",
+				shell_out = "pager",
+				shell_ret = "msg",
+				undo = "msg",
+				verbose = "pager",
+				wildlist = "cmd",
+				wmsg = "msg",
+				typed_cmd = "cmd",
+			},
+			cmd = { height = 0.5 },
+			dialog = { height = 0.5 },
+			msg = { height = 0.3, timeout = 5000 },
+			pager = { height = 0.5 },
+		},
+	})
 end
 
 -- automatically clear hlsearch
 vim.on_key(function(char)
-    if vim.fn.mode() == "n" then
-        local new_hlsearch = vim.tbl_contains({ "<CR>", "n", "N", "*", "#", "?", "/" }, vim.fn.keytrans(char))
-        if vim.opt.hlsearch:get() ~= new_hlsearch then
-            vim.opt.hlsearch = new_hlsearch
-        end
-    end
+	if vim.fn.mode() == "n" then
+		local new_hlsearch = vim.tbl_contains({ "<CR>", "n", "N", "*", "#", "?", "/" }, vim.fn.keytrans(char))
+		if vim.opt.hlsearch:get() ~= new_hlsearch then
+			vim.opt.hlsearch = new_hlsearch
+		end
+	end
 end, vim.api.nvim_create_namespace("auto_hlsearch"))

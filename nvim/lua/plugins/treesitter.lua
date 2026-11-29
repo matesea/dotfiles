@@ -1,4 +1,25 @@
-local ft_code = { "c", "h", "S", "cpp", "python", "vim", "sh", "lua", "java" }
+local bigfile = function(bufnr)
+    local max_filesize = 3 * 1024 * 1024 -- 3MB
+    local check_stats = vim.loop.fs_stat
+    local ok, stats = pcall(check_stats, vim.api.nvim_buf_get_name(bufnr))
+    if ok and stats and stats.size > max_filesize then
+        return true
+    else
+        return false
+    end
+end
+
+vim.api.nvim_create_autocmd("FileType", {
+    group = vim.api.nvim_create_augroup("code_edit", { clear = true }),
+    pattern = FiletypeCode,
+    callback = function(event)
+        if not bigfile(event.buf) then
+            pcall(vim.treesitter.start, event.buf)
+        end
+        vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        vim.bo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+    end,
+})
 
 return {
     {
@@ -7,12 +28,6 @@ return {
         commit = vim.fn.has("nvim-0.12") == 0 and "7caec274fd19c12b55902a5b795100d21531391f" or nil,
         version = false,
         lazy = true,
-        -- event = 'BufRead',
-        dependencies = {
-            { "nvim-treesitter-textobjects" },
-            -- {'nvim-ts-context-commentstring'},
-            { "nvim-treesitter-context" },
-        },
         build = ":TSUpdate",
         opts_extend = { "ensure_installed" },
         opts = {
@@ -32,8 +47,6 @@ return {
                 "javascript",
                 "jsdoc",
                 "json",
-                "julia",
-                "kotlin",
                 "llvm",
                 "lua",
                 "luadoc",
@@ -48,8 +61,6 @@ return {
                 "python",
                 "query",
                 "regex",
-                "ruby",
-                "toml",
                 "rust",
                 "vim",
                 "vimdoc",
@@ -57,71 +68,17 @@ return {
                 "yaml",
             },
 
-            highlight = {
-                enable = false,
-                additional_vim_regex_highlighting = false,
-            },
-
-            incremental_selection = {
-                enable = true,
-                keymaps = {
-                    init_selection = false,
-                    node_incremental = "v",
-                    scope_incremental = false,
-                    node_decremental = "V",
-                },
-            },
-
-            indent = {
-                enable = true,
-            },
-
-            refactor = {
-                highlight_definitions = { enable = true },
-                highlight_current_scope = { enable = true },
-            },
-
-            -- See: https://github.com/nvim-treesitter/nvim-treesitter-textobjects
-            textobjects = {
-                select = {
-                    enable = true,
-                    -- Automatically jump forward to textobj, similar to targets.vim
-                    lookahead = true,
-                    keymaps = {
-                        -- You can use the capture groups defined in textobjects.scm
-                        ["af"] = "@function.outer",
-                        ["if"] = "@function.inner",
-                        ["ac"] = "@class.outer",
-                        ["ic"] = "@class.inner",
-                    },
-                },
-                move = {
-                    enable = true,
-                    set_jumps = true,
-                    goto_next_start = {
-                        ["],"] = "@parameter.inner",
-                    },
-                    goto_previous_start = {
-                        ["[,"] = "@parameter.inner",
-                    },
-                },
-                swap = {
-                    enable = true,
-                    swap_next = {
-                        [">,"] = "@parameter.inner",
-                    },
-                    swap_previous = {
-                        ["<,"] = "@parameter.inner",
-                    },
-                },
-            },
+            indent = { enable = true },
+            folds = { enable = true },
+            highlight = { enable = true },
         },
     },
 
     {
         "nvim-treesitter/nvim-treesitter-textobjects",
+        dependencies = { "nvim-treesitter" },
         branch = "main",
-        lazy = true,
+        ft = FiletypeCode,
         keys = {
             -- stylua: ignore start
             {
@@ -170,13 +127,31 @@ return {
 
     {
         "nvim-treesitter/nvim-treesitter-context",
-        ft = ft_code,
-        opts = {
-            mode = "cursor",
-            max_lines = 3,
-            line_numbers = true,
-            trim_scope = "outer",
-        },
+        ft = FiletypeCode,
+        dependencies = { "nvim-treesitter" },
+        config = function()
+            require("treesitter-context").setup({
+                mode = "cursor",
+                max_lines = 3,
+            })
+            if _G.Snacks then
+                Snacks.toggle({
+                    name = "Treesitter Context",
+                    get = function()
+                        -- Starts enabled once a buffer is read.
+                        return require("treesitter-context").enabled()
+                    end,
+                    set = function(state)
+                        local tsc = require("treesitter-context")
+                        if state then
+                            tsc.enable()
+                        else
+                            tsc.disable()
+                        end
+                    end,
+                }):map("<leader>ut")
+            end
+        end,
     },
 
     {
@@ -187,7 +162,6 @@ return {
             { "zM", function() require("ufo").closeAllFolds() end,  desc = "Close All Folds", },
             { "zR", function() require("ufo").openAllFolds() end,   desc = "Open All Folds", },
             { "zm", function() require("ufo").closeFoldsWith() end, desc = "Close Fold with v:count", },
-            -- {'zr', function() require('ufo').openFoldsExceptKinds end, desc = 'open all folds'},
             -- stylua: ignore end
         },
         dependencies = {
@@ -215,7 +189,7 @@ return {
             end)
 
             ufo.setup({
-                provider_selector = function(bufnr, filetype, buftype)
+                provider_selector = function(_, _, _)
                     return { "treesitter", "indent" }
                 end,
             })

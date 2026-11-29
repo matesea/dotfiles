@@ -217,18 +217,24 @@ return {
 		},
 	},
 
-    -- centered command line
+    -- reposition cmdline as centered floating window
+    -- XXX: manually enable
 	{
 		"rachartier/tiny-cmdline.nvim",
-		event = "VeryLazy",
+		lazy = true,
 		cond = vim.fn.has("nvim-0.12"),
-		init = function()
-			vim.opt.cmdheight = 0
+		config = function()
+            vim.opt.cmdheight = 0
+			require("tiny-cmdline").setup({
+				position = {
+					y = "35%",
+				},
+				native_types = {}, -- clear '/' & '?' in native
+			})
 		end,
-		opts = {
-			position = {
-				y = "35%",
-			},
-		},
+	},
+
+	{
+		"nmac427/guess-indent.nvim",
 	},
 }

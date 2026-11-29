@@ -1,5 +1,3 @@
-local ft_code = { "c", "h", "S", "cpp", "python", "vim", "sh", "lua", "java" }
-
 return {
     {
         "nvim-mini/mini.nvim",
@@ -67,9 +65,9 @@ return {
             -- enable these modules only if filetype matches
             vim.api.nvim_create_autocmd("FileType", {
                 group = vim.api.nvim_create_augroup("code_edit", { clear = true }),
-                pattern = ft_code,
+                pattern = FiletypeCode,
                 once = true,
-                callback = function(event)
+                callback = function()
                     require("mini.trailspace").setup({ only_in_normal_buffers = true })
 
                     -- Better Around/Inside textobjects
