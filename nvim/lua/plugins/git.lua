@@ -1,14 +1,64 @@
 local has_git = vim.fn.executable("git") == 1
 
+local function log(popup, action, args)
+    require("neogit").action(popup, action, args)()
+end
+
 return {
     {
-        "tpope/vim-fugitive",
-        lazy = true,
-        cond = has_git,
-        cmd = { "Git", "GV", "Gcd" },
+        "NeoGitOrg/neogit",
+        cmd = "Neogit",
+        dependencies = {
+            "sindrets/diffview.nvim",
+        },
+        opts = {
+            disable_signs = false,
+            disable_context_highlighting = false,
+            disable_commit_confirmation = false,
+            graph_style = "unicode",
+            integrations = { diffview = true },
+        },
+        keys = {
+            {
+                "<leader>mg",
+                mode = "n",
+                "<cmd>Neogit<cr>",
+                { desc = "Neogit" },
+            },
+            {
+                "<leader>gl",
+                mode = "n",
+                function()
+                    log(
+                        "log",
+                        "log_all_branches",
+                        { "--max-count=256", "--graph", "--decorate", "--topo-order", "--color" }
+                    )
+                end,
+                { dec = "Log all branches" },
+            },
+            {
+                "<leader>gL",
+                mode = "x",
+                function()
+                    local file = vim.fn.expand("%")
+                    vim.cmd([[execute 'normal! \<ESC>']])
+                    local line_start = vim.fn.getpos("'<")[2]
+                    local line_end = vim.fn.getpos("'>")[2]
+                    log("log", "log_current", { "-L" .. line_start .. "," .. line_end .. ":" .. file })
+                end,
+                desc = "Neogit Log for this range",
+            },
+            {
+                "<leader>gL",
+                mode = "n",
+                function()
+                    log("log", "log_current", { "--", vim.fn.expand("%") })
+                end,
+                desc = "Neogit Log for this file",
+            },
+        },
     },
-
-    { "junegunn/gv.vim", dependencies = { "tpope/vim-fugitive" }, cmd = "GV" },
 
     {
         "lewis6991/gitsigns.nvim",
