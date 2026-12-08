@@ -63,6 +63,7 @@ return {
     {
         "lewis6991/gitsigns.nvim",
         cond = has_git,
+        event = 'VeryLazy',
         keys = {
             -- stylua: ignore start
             { "]c",          remap = true,                                                   desc = "Next Hunk" },

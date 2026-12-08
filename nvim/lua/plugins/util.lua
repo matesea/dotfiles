@@ -1,27 +1,3 @@
-local function ft(kwargs)
-	require("leap").leap(vim.tbl_deep_extend("keep", kwargs, {
-		inputlen = 1,
-		inclusive = true,
-		opts = {
-			-- Force autojump.
-			labels = "",
-			-- Match the modes where you don't need labels (`:h mode()`).
-			safe_labels = vim.fn.mode(1):match("no?") and "" or nil,
-		},
-	}))
-end
-
--- A helper function making it easier to set "clever-f" behavior
--- (using f/F or t/T instead of ;/, - see the plugin clever-f.vim).
--- Memoized on first use, so leap's modules aren't required at startup.
-local clever = {}
-local function traversal(fwd, bwd)
-	if not clever[fwd] then
-		clever[fwd] = require("leap.user").with_traversal_keys(fwd, bwd)
-	end
-	return clever[fwd]
-end
-
 return {
 	{
 		"stevearc/quicker.nvim",
@@ -94,8 +70,6 @@ return {
 		-- :Hi + <pattern>: highlight one pattern
 		-- :Hi save <name>: save current highlight to file
 	},
-
-	{ "vladdoster/remember.nvim", config = true },
 
 	{
 		"embear/vim-foldsearch",
@@ -170,43 +144,10 @@ return {
 	},
 
 	{
-		url = "https://codeberg.org/andyg/leap.nvim",
+		url = "https://codeberg.org/yorickpeterse/nvim-jump",
 		keys = {
-			{
-				"ss",
-				" <Plug>(leap)",
-				mode = { "n", "x", "o" },
-				desc = "Leap",
-			},
-			{
-				"S",
-				"<Plug>(leap-from-window)",
-				desc = "Leap to other window",
-			},
-			{
-				"f",
-				function()
-					ft({ opts = traversal("f", "F") })
-				end,
-			},
-			{
-				"F",
-				function()
-					ft({ backward = true, opts = traversal("f", "F") })
-				end,
-			},
-			{
-				"t",
-				function()
-					ft({ offset = -1, opts = traversal("t", "T") })
-				end,
-			},
-			{
-				"T",
-				function()
-					ft({ backward = true, offset = -1, opts = traversal("t", "T") })
-				end,
-			},
+			{ "ss", function() require("jump").start() end, desc = "Jump", },
 		},
+		config = true,
 	},
 }
