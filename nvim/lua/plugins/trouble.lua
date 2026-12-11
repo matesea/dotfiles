@@ -12,16 +12,16 @@ return {
 					lsp = { win = { position = "right" } },
 				},
 			})
-            -- stylua: ignore start
-            map('<leader>xx', '<cmd>Trouble diagnostics toggle<CR>', 'Diagnostics (Trouble)')
-            map('<leader>xX', '<cmd>Trouble diagnostics toggle filter.buf=0<CR>', 'Buffer Diagnostics (Trouble)')
-            map('<leader>xL', '<cmd>Trouble loclist toggle<CR>', 'Location List (Trouble)')
-            map('<leader>xQ', '<cmd>Trouble qflist toggle<CR>', 'Quickfix List (Trouble)')
-            map('gR', function()
-                require('trouble').open('lsp_references')
-            end, 'LSP References (Trouble)')
-            map('<leader>xs', '<cmd>Trouble symbols toggle<CR>', 'Symbols (Trouble)')
-            map('<leader>xS', '<cmd>Trouble lsp toggle<CR>', 'LSP references/definitions/... (Trouble)')
+			-- stylua: ignore start
+			map('<leader>xx', '<cmd>Trouble diagnostics toggle<CR>', 'Diagnostics (Trouble)')
+			map('<leader>xX', '<cmd>Trouble diagnostics toggle filter.buf=0<CR>', 'Buffer Diagnostics (Trouble)')
+			map('<leader>xL', '<cmd>Trouble loclist toggle<CR>', 'Location List (Trouble)')
+			map('<leader>xQ', '<cmd>Trouble qflist toggle<CR>', 'Quickfix List (Trouble)')
+			map('gR', function()
+				require('trouble').open('lsp_references')
+			end, 'LSP References (Trouble)')
+			map('<leader>xs', '<cmd>Trouble symbols toggle<CR>', 'Symbols (Trouble)')
+			map('<leader>xS', '<cmd>Trouble lsp toggle<CR>', 'LSP references/definitions/... (Trouble)')
 			-- stylua: ignore end
 
 			map("[t", function()

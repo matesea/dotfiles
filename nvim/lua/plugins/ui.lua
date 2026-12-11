@@ -89,9 +89,9 @@ return {
 			vim.g.tmux_navigator_no_mappings = true
 		end,
 		keys = {
-			{ "<c-h>", "<cmd>TmuxNavigateLeft<cr>", mode = { "n", "t" }, desc = "Go to Left Window" },
-			{ "<c-j>", "<cmd>TmuxNavigateDown<cr>", mode = { "n", "t" }, desc = "Go to Down Window" },
-			{ "<c-k>", "<cmd>TmuxNavigateUp<cr>", mode = { "n", "t" }, desc = "Go to Upper Window" },
+			{ "<c-h>", "<cmd>TmuxNavigateLeft<cr>",  mode = { "n", "t" }, desc = "Go to Left Window" },
+			{ "<c-j>", "<cmd>TmuxNavigateDown<cr>",  mode = { "n", "t" }, desc = "Go to Down Window" },
+			{ "<c-k>", "<cmd>TmuxNavigateUp<cr>",    mode = { "n", "t" }, desc = "Go to Upper Window" },
 			{ "<c-l>", "<cmd>TmuxNavigateRight<cr>", mode = { "n", "t" }, desc = "Go to Right Window" },
 		},
 	},

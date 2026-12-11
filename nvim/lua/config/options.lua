@@ -1,9 +1,6 @@
-local opt = vim.opt -- global options
-local g = vim.g -- global variable
-local fn = vim.fn
-local cmd = vim.cmd
-
--- disable built-in plugins
+-- Neovim builtin in filetype plugins settings.
+vim.g.no_gitrebase_maps = 1 -- See $VIMRUNTIME/ftplugin/gitrebase.vim
+vim.g.no_man_maps = 1       -- See $VIMRUNTIME/ftplugin/man.vim
 for _, plugin in pairs({
 	"netrw",
 	"netrwPlugin",
@@ -29,29 +26,24 @@ for _, plugin in pairs({
 	"perl_provider",
 	"python3_provider",
 }) do
-	g["loaded_" .. plugin] = 1
+	vim.g["loaded_" .. plugin] = 1
 end
 
--- local wopt = vim.wo -- window-local options
--- local bopt = vim.bo -- buffer-local options
--- local execute = vim.api.nvim_command
--- local call = vim.call
-
-g.mapleader = " "
-g.maplocalleader = ";"
-g.have_nerd_font = true
-opt.cindent = true
-opt.laststatus = 3 -- global statusline
-opt.showmode = false
-opt.number = true
+vim.g.mapleader = " "
+vim.g.maplocalleader = ";"
+vim.g.have_nerd_font = true
+vim.opt.laststatus = 3 -- global statusline
+vim.opt.showmode = false
+vim.opt.number = true
+vim.opt.relativenumber = false
 -- set as 'a' to allow mouse scroll
-opt.mouse = ""
+vim.opt.mouse = ""
 
-opt.breakindent = true
-opt.signcolumn = "yes"
+vim.opt.breakindent = true
+vim.opt.signcolumn = "yes"
 
 -- iwhite: ignore changes in amount of white space
-opt.diffopt:append({
+vim.opt.diffopt:append({
 	"iwhite",
 	"indent-heuristic",
 	"algorithm:patience",
@@ -59,15 +51,14 @@ opt.diffopt:append({
 })
 
 -- less window redraw to speed up
-opt.ttyfast = true
-opt.lazyredraw = true
+vim.opt.lazyredraw = true
 
 -- set how many lines of history vim has to remember
-opt.history = 2000
+vim.opt.history = 2000
 
 -- Enable filetype plugin
 -- load plugins according to different file type
-cmd([[
+vim.cmd([[
     filetype plugin indent off
     syntax sync minlines=250
 ]])
@@ -75,30 +66,31 @@ cmd([[
 -- omni completion, smart autocompletion for programs
 -- when invoked, the text before the cursor is inspected to guess what might follow
 -- A popup menu offers word completion choices that may include struct and class members, system functions
-opt.ofu = "syntaxcomplete#Completion"
+vim.opt.ofu = "syntaxcomplete#Completion"
 
-opt.hidden = true
-opt.whichwrap:append("<,>,h,l")
-opt.magic = true
-opt.showmatch = true
-opt.mat = 2
-opt.ignorecase = true
-opt.smartcase = true
-opt.hlsearch = true
+vim.opt.hidden = true
+vim.opt.whichwrap:append("<,>,h,l")
+vim.opt.magic = true
+vim.opt.ignorecase = true
+vim.opt.shiftround = true
+vim.opt.shiftwidth = 2
+vim.opt.smartcase = true
+vim.opt.smartindent = true
+vim.opt.hlsearch = true
 
-opt.errorbells = false
-opt.visualbell = false
+vim.opt.errorbells = false
+vim.opt.visualbell = false
 
-opt.timeout = true
-opt.ttimeout = true
-opt.timeoutlen = 300 -- Time out on mappings
-opt.ttimeoutlen = 10 -- Time out on key codes
-opt.updatetime = 250 -- idle time to write swap and trigger CursorHold
-opt.redrawtime = 2000 -- time in milliseconds for stopping display redraw
+vim.opt.timeout = true
+vim.opt.ttimeout = true
+vim.opt.timeoutlen = 300  -- Time out on mappings
+vim.opt.ttimeoutlen = 10  -- Time out on key codes
+vim.opt.updatetime = 250  -- idle time to write swap and trigger CursorHold
 
 -- Configure how new splits should be opened
-opt.splitright = true
-opt.splitbelow = true
+vim.opt.splitright = true
+vim.opt.splitkeep = 'screen'
+vim.opt.splitbelow = true
 
 -- Sets how neovim will display certain whitespace characters in the editor.
 --  See `:help 'list'`
@@ -115,54 +107,62 @@ vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 vim.o.inccommand = "split"
 
 if vim.fn.has("nvim-0.11") == 1 then
-	opt.tabclose:append({ "uselast" })
+	vim.opt.tabclose:append({ "uselast" })
 end
 
-opt.encoding = "utf8"
-cmd([[
+vim.opt.encoding = "utf8"
+vim.cmd([[
     try
         lang en_US
     catch
     endtry
     ]])
-opt.fileformats = { "unix", "dos", "mac" }
--- opt.t_vb = ''
+vim.opt.fileformats = { "unix", "dos", "mac" }
+-- vim.opt.t_vb = ''
 
-opt.backup = false
-opt.writebackup = false
-opt.swapfile = false
+vim.opt.backup = false
+vim.opt.writebackup = false
+vim.opt.swapfile = false
 
 -- setup undo
-opt.undofile = true
+vim.opt.undofile = true
+vim.opt.undolevels = 10000
 
-opt.expandtab = true
-opt.shiftwidth = 4
-opt.tabstop = 4
-opt.scrolloff = 999
-opt.linebreak = true
-opt.textwidth = 500
+vim.opt.expandtab = false
+vim.opt.tabstop = 2
+vim.opt.scrolloff = 999
+vim.opt.sidescrolloff = 8 -- Columns of context
+vim.opt.signcolumn = 'yes'
+vim.opt.linebreak = true
+vim.opt.textwidth = 500
 
-opt.wrap = false
-opt.winborder = "single"
+vim.opt.wrap = false
+vim.opt.winborder = "rounded"
 
-opt.switchbuf = "usetab"
-opt.showtabline = 1
+vim.opt.switchbuf = "usetab"
+vim.opt.showtabline = 1
 
 -- set fold
-opt.foldmethod = "syntax"
-opt.foldlevel = 100
+vim.opt.foldmethod = "indent"
+vim.opt.foldlevel = 99
+
+vim.opt.cursorline = true
+vim.opt.virtualedit = "block"
 
 -- setup grep parameters and format
-if fn.executable("rg") == 1 then
-	opt.grepprg = "rg -S --vimgrep --no-heading --no-column"
-	opt.grepformat = "%f:%l:%c:%m,%f:%l:%m"
+if vim.fn.executable("rg") == 1 then
+	vim.opt.grepprg = "rg -S --vimgrep --no-heading --no-column"
+	vim.opt.grepformat = "%f:%l:%c:%m,%f:%l:%m"
 else
-	opt.grepprg = "grep -nH"
+	vim.opt.grepprg = "grep -nH"
 end
 
 -- setup terminal colors
-cmd("set t_Co=256")
-opt.termguicolors = true
+vim.cmd("set t_Co=256")
+vim.opt.termguicolors = true
+
+vim.g.markdown_recommended_style = 0
+vim.g.no_markdown_maps = 1
 
 --[[
   ShDa (viminfo for vim): session data history
@@ -189,44 +189,8 @@ FiletypeCode = { "c", "h", "S", "cpp", "python", "vim", "sh", "lua", "java" }
 FiletypeLSP = { "python", "vim", "lua" }
 
 if vim.fn.has("nvim-0.12") == 1 then
-	-- For floating cmdline and messages
-	require("vim._core.ui2").enable({
-		enable = true,
-		msg = {
-			targets = {
-				[""] = "msg",
-				empty = "cmd",
-				bufwrite = "msg",
-				confirm = "cmd",
-				emsg = "pager",
-				echo = "msg",
-				echomsg = "msg",
-				echoerr = "pager",
-				completion = "cmd",
-				list_cmd = "pager",
-				lua_error = "pager",
-				lua_print = "msg",
-				progress = "pager",
-				rpc_error = "pager",
-				quickfix = "msg",
-				search_cmd = "cmd",
-				search_count = "cmd",
-				shell_cmd = "pager",
-				shell_err = "pager",
-				shell_out = "pager",
-				shell_ret = "msg",
-				undo = "msg",
-				verbose = "pager",
-				wildlist = "cmd",
-				wmsg = "msg",
-				typed_cmd = "cmd",
-			},
-			cmd = { height = 0.5 },
-			dialog = { height = 0.5 },
-			msg = { height = 0.3, timeout = 5000 },
-			pager = { height = 0.5 },
-		},
-	})
+	-- tiny-cmdline
+	require("vim._core.ui2").enable({})
 end
 
 -- automatically clear hlsearch

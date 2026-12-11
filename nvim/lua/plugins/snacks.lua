@@ -48,10 +48,10 @@ return {
 				},
 			},
 			scratch = {
-                minimal = true
-            },
+				minimal = true,
+			},
 			bigfile = {
-				notify = true, -- show notification when big file detected
+				notify = true,      -- show notification when big file detected
 				size = 3 * 1024 * 1024, -- 3MB
 				line_length = 1000, -- average line length (useful for minified files)
 				-- Enable or disable features when big file detected
@@ -84,21 +84,21 @@ return {
 				win = {
 					position = "float",
 					border = "single",
-                    -- stylua: ignore
-                    keys = {
-                        nav_h = { '<C-h>', term_nav('h'), desc = 'Go to Left Window', expr = true, mode = 't' },
-                        nav_j = { '<C-j>', term_nav('j'), desc = 'Go to Lower Window', expr = true, mode = 't' },
-                        nav_k = { '<C-k>', term_nav('k'), desc = 'Go to Upper Window', expr = true, mode = 't' },
-                        nav_l = { '<C-l>', term_nav('l'), desc = 'Go to Right Window', expr = true, mode = 't' },
-                        hide_slash = { '<C-/>', 'hide', desc = 'Hide Terminal', mode = 't' },
-                        hide_underscore = { '<c-_>', 'hide', desc = 'which_key_ignore', mode = 't' },
-                    },
+					-- stylua: ignore
+					keys = {
+						nav_h = { '<C-h>', term_nav('h'), desc = 'Go to Left Window', expr = true, mode = 't' },
+						nav_j = { '<C-j>', term_nav('j'), desc = 'Go to Lower Window', expr = true, mode = 't' },
+						nav_k = { '<C-k>', term_nav('k'), desc = 'Go to Upper Window', expr = true, mode = 't' },
+						nav_l = { '<C-l>', term_nav('l'), desc = 'Go to Right Window', expr = true, mode = 't' },
+						hide_slash = { '<C-/>', 'hide', desc = 'Hide Terminal', mode = 't' },
+						hide_underscore = { '<c-_>', 'hide', desc = 'which_key_ignore', mode = 't' },
+					},
 				},
 			},
 		},
 		keys = {
-            -- stylua: ignore start
-            --[[
+			-- stylua: ignore start
+			--[[
 
             { '<leader><localleader>', function() Snacks.picker() end,                                   'Pickers' },
             { '<leader>sz',            zoxide,                                                           'Zoxide' },
@@ -125,26 +125,26 @@ return {
             { '<leader>gc',            function() Snacks.picker.git_log_file() end,                      desc = 'Git Log File' },
             ]]
 
-            { "<leader>ft", function() Snacks.terminal() end,          desc = "Toggle Terminal", },
-            { "<c-/>",      function() Snacks.terminal.focus(nil) end, mode = { "n", "t" },      desc = "Terminal Focus", },
-            { "<c-_>",      function() Snacks.terminal.focus(nil) end, mode = { "n", "t" },      desc = "Terminal Focus", },
+			{ "<leader>ft", function() Snacks.terminal() end,          desc = "Toggle Terminal", },
+			{ "<c-/>",      function() Snacks.terminal.focus(nil) end, mode = { "n", "t" },      desc = "Terminal Focus", },
+			{ "<c-_>",      function() Snacks.terminal.focus(nil) end, mode = { "n", "t" },      desc = "Terminal Focus", },
 
-            {
-                "<leader>cr",
-                function()
-                    vim.fn.chdir(Snacks.git.get_root())
-                    print(vim.fn.getcwd())
-                end,
-                desc = "cd File's Project Root",
-            },
-            { "<leader>bd", function() Snacks.bufdelete() end,           desc = "Delete Buffer", },
-            { "<leader>bo", function() Snacks.bufdelete.other() end,     desc = "Delete Other Buffer", },
-            { "<leader>bi", function() Snacks.bufdelete.invisible() end, desc = "Delete Invisible Buffer", },
-            { '<leader>un', function() Snacks.notifier.hide() end,       desc = 'Dismiss All Notifications' },
+			{
+				"<leader>cr",
+				function()
+					vim.fn.chdir(Snacks.git.get_root())
+					print(vim.fn.getcwd())
+				end,
+				desc = "cd File's Project Root",
+			},
+			{ "<leader>bd", function() Snacks.bufdelete() end,           desc = "Delete Buffer", },
+			{ "<leader>bo", function() Snacks.bufdelete.other() end,     desc = "Delete Other Buffer", },
+			{ "<leader>bi", function() Snacks.bufdelete.invisible() end, desc = "Delete Invisible Buffer", },
+			{ '<leader>un', function() Snacks.notifier.hide() end,       desc = 'Dismiss All Notifications' },
 
-            -- scratch buffer
-            { '<leader>.',  function() Snacks.scratch() end,             desc = "Toggle Scratch buffer" },
-            { '<leader>S',  function() Snacks.scratch.select() end,      desc = "Select Scratch Buffer" },
+			-- scratch buffer
+			{ '<leader>.',  function() Snacks.scratch() end,             desc = "Toggle Scratch buffer" },
+			{ '<leader>S',  function() Snacks.scratch.select() end,      desc = "Select Scratch Buffer" },
 			--stylua: ignore end
 		},
 		init = function()
@@ -158,16 +158,16 @@ return {
 					Snacks.toggle.option("relativenumber", { name = "Relative Number" }):map("<leader>uL")
 					Snacks.toggle.line_number():map("<leader>ul")
 					Snacks.toggle
-						.option(
-							"showtabline",
-							{ off = 0, on = vim.o.showtabline > 0 and vim.o.showtabline or 2, name = "Tabline" }
-						)
-						:map("<leader>ua")
+							.option(
+								"showtabline",
+								{ off = 0, on = vim.o.showtabline > 0 and vim.o.showtabline or 2, name = "Tabline" }
+							)
+							:map("<leader>ua")
 					Snacks.toggle.dim():map("<leader>ud")
 					Snacks.toggle.indent():map("<leader>ui")
 					Snacks.toggle
-						.option("background", { off = "light", on = "dark", name = "Dark Background" })
-						:map("<leader>ub")
+							.option("background", { off = "light", on = "dark", name = "Dark Background" })
+							:map("<leader>ub")
 				end,
 			})
 		end,

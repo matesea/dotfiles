@@ -46,17 +46,17 @@ return {
 	{
 		"azabiong/vim-highlighter",
 		keys = {
-			{ "<leader>hh", ":Hi+<space>", desc = "Highlight Input" },
+			{ "<leader>hh", ":Hi+<space>",   desc = "Highlight Input" },
 			{
 				"f<cr>",
 				mode = { "n", "v" },
 				remap = true,
 				desc = "Highlight Word",
 			},
-			{ "[g", "<cmd>Hi {<cr>", desc = "Backward Highlights Jump" },
-			{ "]g", "<cmd>Hi }<cr>", desc = "Forward Highlights Jump" },
-			{ "[w", "<cmd>Hi <<cr>", desc = "Backward cword Jump" },
-			{ "]w", "<cmd>Hi ><cr>", desc = "Forward cword Jump" },
+			{ "[g",         "<cmd>Hi {<cr>", desc = "Backward Highlights Jump" },
+			{ "]g",         "<cmd>Hi }<cr>", desc = "Forward Highlights Jump" },
+			{ "[w",         "<cmd>Hi <<cr>", desc = "Backward cword Jump" },
+			{ "]w",         "<cmd>Hi ><cr>", desc = "Forward cword Jump" },
 		},
 		-- [g: jump to any highlight backward
 		-- ]g: jump to any highlight forward
@@ -104,9 +104,9 @@ return {
 		lazy = true,
 		cmd = { "Linediff", "LinediffAdd" },
 		keys = {
-			{ "<leader>mdf", ":Linediff<CR>", mode = "x", desc = "Line diff" },
-			{ "<leader>mda", ":LinediffAdd<CR>", mode = "x", desc = "Line diff add" },
-			{ "<leader>mds", "<cmd>LinediffShow<CR>", desc = "Line diff show" },
+			{ "<leader>mdf", ":Linediff<CR>",          mode = "x",              desc = "Line diff" },
+			{ "<leader>mda", ":LinediffAdd<CR>",       mode = "x",              desc = "Line diff add" },
+			{ "<leader>mds", "<cmd>LinediffShow<CR>",  desc = "Line diff show" },
 			{ "<leader>mdr", "<cmd>LinediffReset<CR>", desc = "Line diff reset" },
 		},
 	},
@@ -115,24 +115,24 @@ return {
 		"dhananjaylatkar/cscope_maps.nvim",
 		lazy = true,
 		keys = {
-			{ "<leader>cf", ":Cscope find<space>", desc = "Cscope" },
+			{ "<leader>cf", ":Cscope find<space>",                            desc = "Cscope" },
 			{ "<leader>cs", ':Cscope find s <C-R>=expand("<cword>")<cr><cr>', desc = "Cscope: Find All References" },
 			{ "<leader>cg", ':Cscope find g <C-R>=expand("<cword>")<cr><cr>', desc = "Cscope: Find Definition" },
 			{ "<leader>cc", ':Cscope find c <C-R>=expand("<cword>")<cr><cr>', desc = "Cscope: Find All Calls" },
 		},
 		cmd = "Cscope",
 		opts = {
-			disable_maps = true, -- true disables keymaps, only :Cscope will be loaded
+			disable_maps = true,   -- true disables keymaps, only :Cscope will be loaded
 			skip_input_prompt = true, -- "true" doesn't ask for input
 			cscope = {
-				db_file = "GTAGS", -- location of cscope db file
+				db_file = "GTAGS",   -- location of cscope db file
 				exec = "gtags-cscope", -- "cscope" or "gtags-cscope"
 				picker = "quickfix", -- "telescope", "fzf-lua" or "quickfix"
 				picker_opts = {
 					-- size of quickfix window
-					window_size = 10, -- any positive integer
+					window_size = 10,               -- any positive integer
 					-- position of quickfix window
-					window_pos = "bottom", -- "bottom", "right", "left" or "top"
+					window_pos = "bottom",          -- "bottom", "right", "left" or "top"
 				},
 				skip_picker_for_single_result = true, -- jump directly to position for single result
 				-- these args are directly passed to "cscope -f <db_file> <args>"
@@ -146,7 +146,13 @@ return {
 	{
 		url = "https://codeberg.org/yorickpeterse/nvim-jump",
 		keys = {
-			{ "ss", function() require("jump").start() end, desc = "Jump", },
+			{
+				"ss",
+				function()
+					require("jump").start()
+				end,
+				desc = "Jump",
+			},
 		},
 		config = true,
 	},
