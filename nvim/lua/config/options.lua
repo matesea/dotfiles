@@ -40,7 +40,6 @@ vim.opt.relativenumber = false
 vim.opt.mouse = ""
 
 vim.opt.breakindent = true
-vim.opt.signcolumn = "yes"
 
 -- iwhite: ignore changes in amount of white space
 vim.opt.diffopt:append({

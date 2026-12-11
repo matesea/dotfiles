@@ -130,7 +130,7 @@ return {
 				picker = "quickfix", -- "telescope", "fzf-lua" or "quickfix"
 				picker_opts = {
 					-- size of quickfix window
-					window_size = 10,               -- any positive integer
+					window_size = 6,                -- any positive integer
 					-- position of quickfix window
 					window_pos = "bottom",          -- "bottom", "right", "left" or "top"
 				},
