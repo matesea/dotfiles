@@ -82,13 +82,13 @@ vim.opt.visualbell = false
 
 vim.opt.timeout = true
 vim.opt.ttimeout = true
-vim.opt.timeoutlen = 300  -- Time out on mappings
-vim.opt.ttimeoutlen = 10  -- Time out on key codes
-vim.opt.updatetime = 250  -- idle time to write swap and trigger CursorHold
+vim.opt.timeoutlen = 300 -- Time out on mappings
+vim.opt.ttimeoutlen = 10 -- Time out on key codes
+vim.opt.updatetime = 250 -- idle time to write swap and trigger CursorHold
 
 -- Configure how new splits should be opened
 vim.opt.splitright = true
-vim.opt.splitkeep = 'screen'
+vim.opt.splitkeep = "screen"
 vim.opt.splitbelow = true
 
 -- Sets how neovim will display certain whitespace characters in the editor.
@@ -131,7 +131,7 @@ vim.opt.expandtab = false
 vim.opt.tabstop = 2
 vim.opt.scrolloff = 999
 vim.opt.sidescrolloff = 8 -- Columns of context
-vim.opt.signcolumn = 'yes'
+vim.opt.signcolumn = "yes"
 vim.opt.linebreak = true
 vim.opt.textwidth = 500
 
@@ -212,5 +212,13 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 				vim.cmd('normal! g`"zz')
 			end)
 		end
+	end,
+})
+
+-- enable cindent for c/cpp filetype
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = { "c", "cpp" },
+	callback = function()
+		vim.opt_local.cindent = true
 	end,
 })
