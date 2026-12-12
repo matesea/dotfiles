@@ -83,7 +83,7 @@ return {
 			terminal = {
 				win = {
 					position = "float",
-					border = "single",
+					border = "rounded",
 					-- stylua: ignore
 					keys = {
 						nav_h = { '<C-h>', term_nav('h'), desc = 'Go to Left Window', expr = true, mode = 't' },

@@ -84,6 +84,14 @@ vim.opt.splitright = true
 vim.opt.splitkeep = "screen"
 vim.opt.splitbelow = true
 
+-- Skip clipboard over SSH, so the OSC 52 integration works.
+if vim.env.SSH_TTY then
+	vim.g.clipboard = 'osc52'
+end
+
+vim.opt.pumblend = 10 -- Popup blend
+vim.opt.pumheight = 10 -- Maximum number of entries in a popup
+
 -- Sets how neovim will display certain whitespace characters in the editor.
 --  See `:help 'list'`
 --  and `:help 'listchars'`
@@ -93,7 +101,16 @@ vim.opt.splitbelow = true
 --   See `:help lua-options`
 --   and `:help lua-guide-options`
 vim.o.list = true
-vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
+vim.opt.listchars = {
+	tab = '  ',
+	extends = '⟫',
+	precedes = '⟪',
+	conceal = '',
+	nbsp = '␣',
+	trail = '·',
+}
+
+vim.opt.showbreak = '⤷  ' -- ↪	⤷
 
 -- Preview substitutions live, as you type!
 vim.o.inccommand = "split"
@@ -129,17 +146,47 @@ vim.opt.linebreak = true
 vim.opt.textwidth = 500
 
 vim.opt.wrap = false
+vim.opt.winwidth = 30 -- Minimum width for active window
+vim.opt.winheight = 1 -- Minimum height for active window
+vim.opt.winminheight = 1 -- Minimum height for inactive window
 vim.opt.winborder = "rounded"
 
 vim.opt.switchbuf = "usetab"
 vim.opt.showtabline = 1
 
+if vim.fn.has('nvim-0.13') == 1 then
+	vim.opt.shortmess:append('u')
+end
+
 -- set fold
 vim.opt.foldmethod = "indent"
 vim.opt.foldlevel = 99
+vim.opt.foldlevelstart = 99
+vim.opt.foldnestmax = 15
+-- vim.wo.foldcolumn = '1'
+vim.opt.fillchars = {
+	foldopen = '', --  󰅀▾
+	foldclose = '', --  󰅂▸
+	fold = ' ', -- ⸱
+	foldsep = ' ',
+	foldinner = ' ',
+	diff = '╱',
+	eob = ' ',
+	horiz = '━',
+	horizup = '┻',
+	horizdown = '┳',
+	vert = '┃',
+	vertleft = '┫',
+	vertright = '┣',
+	verthoriz = '╋',
+}
+
 
 vim.opt.cursorline = true
 vim.opt.virtualedit = "block"
+
+vim.opt.smoothscroll = true
+vim.opt.spelllang = { 'en' }
 
 -- setup grep parameters and format
 if vim.fn.executable("rg") == 1 then
