@@ -55,13 +55,6 @@ vim.opt.lazyredraw = true
 -- set how many lines of history vim has to remember
 vim.opt.history = 2000
 
--- Enable filetype plugin
--- load plugins according to different file type
-vim.cmd([[
-    filetype plugin indent off
-    syntax sync minlines=250
-]])
-
 -- omni completion, smart autocompletion for programs
 -- when invoked, the text before the cursor is inspected to guess what might follow
 -- A popup menu offers word completion choices that may include struct and class members, system functions
