@@ -129,7 +129,7 @@ return {
 		lazy = true,
 		cond = vim.fn.has("nvim-0.12"),
 		config = function()
-			vim.g.cmdheight = 0
+			vim.o.cmdheight = 0
 			vim.opt.laststatus = 0
 			vim.opt.shortmess:append("S")
 			require("tiny-cmdline").setup({

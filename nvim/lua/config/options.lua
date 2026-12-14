@@ -11,13 +11,7 @@ for _, plugin in pairs({
 	"zipPlugin",
 	"tar",
 	"tarPlugin",
-	"getscript",
-	"getscriptPlugin",
-	"vimball",
-	"vimballPlugin",
 	"2html_plugin",
-	"logipat",
-	"rrhelper",
 	"spellfile_plugin",
 	"matchit",
 	"matchparen",
@@ -52,17 +46,7 @@ vim.opt.diffopt:append({
 -- less window redraw to speed up
 vim.opt.lazyredraw = true
 
--- set how many lines of history vim has to remember
-vim.opt.history = 2000
-
--- omni completion, smart autocompletion for programs
--- when invoked, the text before the cursor is inspected to guess what might follow
--- A popup menu offers word completion choices that may include struct and class members, system functions
-vim.opt.ofu = "syntaxcomplete#Completion"
-
-vim.opt.hidden = true
 vim.opt.whichwrap:append("<,>,h,l")
-vim.opt.magic = true
 vim.opt.ignorecase = true
 vim.opt.shiftround = true
 vim.opt.shiftwidth = 2
@@ -70,11 +54,6 @@ vim.opt.smartcase = true
 vim.opt.smartindent = true
 vim.opt.hlsearch = true
 
-vim.opt.errorbells = false
-vim.opt.visualbell = false
-
-vim.opt.timeout = true
-vim.opt.ttimeout = true
 vim.opt.timeoutlen = 300 -- Time out on mappings
 vim.opt.ttimeoutlen = 10 -- Time out on key codes
 vim.opt.updatetime = 250 -- idle time to write swap and trigger CursorHold
@@ -119,7 +98,6 @@ if vim.fn.has("nvim-0.11") == 1 then
 	vim.opt.tabclose:append({ "uselast" })
 end
 
-vim.opt.encoding = "utf8"
 vim.cmd([[
     try
         lang en_US
@@ -147,12 +125,9 @@ vim.opt.textwidth = 500
 
 vim.opt.wrap = false
 vim.opt.winwidth = 30 -- Minimum width for active window
-vim.opt.winheight = 1 -- Minimum height for active window
-vim.opt.winminheight = 1 -- Minimum height for inactive window
 vim.opt.winborder = "rounded"
 
-vim.opt.switchbuf = "usetab"
-vim.opt.showtabline = 1
+vim.opt.switchbuf:append("usetab")
 
 if vim.fn.has('nvim-0.13') == 1 then
 	vim.opt.shortmess:append('u')
@@ -197,7 +172,6 @@ else
 end
 
 -- setup terminal colors
-vim.cmd("set t_Co=256")
 vim.opt.termguicolors = true
 
 vim.g.markdown_recommended_style = 0
@@ -228,7 +202,7 @@ FiletypeCode = { "c", "h", "S", "cpp", "python", "vim", "sh", "lua", "java" }
 FiletypeLSP = { "python", "vim", "lua" }
 
 if vim.fn.has("nvim-0.12") == 1 then
-	-- tiny-cmdline
+	-- builtin experimental UI (cmdline/messages), not the tiny-cmdline plugin
 	require("vim._core.ui2").enable({})
 end
 
@@ -241,24 +215,3 @@ vim.on_key(function(char)
 		end
 	end
 end, vim.api.nvim_create_namespace("auto_hlsearch"))
-
--- restore cursor to file position in previous editing session
-vim.api.nvim_create_autocmd("BufReadPost", {
-	callback = function(args)
-		local mark = vim.api.nvim_buf_get_mark(args.buf, '"')
-		local line_count = vim.api.nvim_buf_line_count(args.buf)
-		if mark[1] > 0 and mark[1] <= line_count then
-			vim.api.nvim_buf_call(args.buf, function()
-				vim.cmd('normal! g`"zz')
-			end)
-		end
-	end,
-})
-
--- enable cindent for c/cpp filetype
-vim.api.nvim_create_autocmd("FileType", {
-	pattern = { "c", "cpp" },
-	callback = function()
-		vim.opt_local.cindent = true
-	end,
-})

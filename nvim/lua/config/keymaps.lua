@@ -4,12 +4,6 @@ local function map(mode, lhs, rhs, opts)
 	vim.keymap.set(mode, lhs, rhs, opts)
 end
 
-if not vim.fn.has("nvim-0.11") then
-	-- buffers
-	vim.keymap.set("n", "]b", ":bnext<cr>", { desc = "Next Buffer" })
-	vim.keymap.set("n", "[b", ":bprev<cr>", { desc = "Previous Buffer" })
-end
-
 -- tabs
 vim.keymap.set("n", "]t", ":tabn<cr>", { desc = "Next Tab" })
 vim.keymap.set("n", "[t", ":tabp<cr>", { desc = "Previous Tab" })
@@ -28,9 +22,6 @@ map("n", "<leader>rd", ":edit!<cr>", { desc = "Reload Buffer" })
 map("n", "<leader>vd", ":%v##d<left><left>", { desc = "Filter Line" })
 -- filter all lines except matching current word
 map("n", "<leader>vw", ":%v#<c-r><c-w>#d<cr>", { desc = "Filter Line with Word" })
-
--- buffer
-map("n", "<leader>bD", "<cmd>:bd<cr>", { desc = "Delete Buffer and Window" })
 
 -- write
 map("n", "<leader>w", ":write<cr>", { desc = "Save File" })
@@ -125,7 +116,7 @@ end -- }}}
 map(
 	"x",
 	"<C-r>",
-	":<C-u>%s/\\V<C-R>=v:lua.get_visual_selection()<CR>" .. "//gc<Left><Left><Left>",
+	":<C-u>%s/\\V<C-R>=escape(v:lua.get_visual_selection(), '/\\')<CR>" .. "//gc<Left><Left><Left>",
 	{ desc = "Replace Selection" }
 )
 
@@ -134,8 +125,8 @@ map("x", "<", "<gv")
 map("x", ">", ">gv")
 
 -- Use tab for indenting in visual/select mode
-map("x", "<Tab>", ">", { remap = true, desc = "Indent Left" })
-map("x", "<S-Tab>", "<", { remap = true, desc = "Indent Right" })
+map("x", "<Tab>", ">", { remap = true, desc = "Indent Right" })
+map("x", "<S-Tab>", "<", { remap = true, desc = "Indent Left" })
 
 -- new file
 map("n", "<leader>fn", "<cmd>enew<cr>", { desc = "New File" })

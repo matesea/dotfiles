@@ -14,12 +14,10 @@ local function get_entry()
 			parts[3] = pos[2]
 		end
 	end
-	vim.notify(vim.inspect(parts))
-	parts[1] = vim.trim(parts[1])
-	if parts ~= nil and #parts > 0 then
-		return parts[1],
-			tonumber(vim.trim(parts[2]) or 0),
-			tonumber(vim.trim(parts[3]) or 0)
+	if #parts > 0 then
+		return vim.trim(parts[1]),
+			tonumber(vim.trim(parts[2] or '')) or 0,
+			tonumber(vim.trim(parts[3] or '')) or 0
 	end
 end
 
@@ -100,12 +98,11 @@ end
 local closer = vim.fn.win_gettype(0) == 'loclist' and 'lclose' or 'cclose'
 local opts = { buffer = vim.api.nvim_get_current_buf(), silent = true }
 
-vim.notify('qf.lua loaded', vim.log.levels.ERROR)
 vim.keymap.set('n', '<CR>', '<CR>:' .. closer .. '<CR>', opts)
 vim.keymap.set('n', '<S-Return>', '<CR>', opts)
 vim.keymap.set('n', 'o', '<CR>:noautocmd wincmd p<CR>', opts)
-vim.keymap.set('n', 'sg', '<C-w><CR><C-w>L<C-w>=', opts)
-vim.keymap.set('n', 'sv', '<C-w><CR><C-w>=', opts)
+vim.keymap.set('n', 'sv', '<C-w><CR><C-w>L<C-w>=', opts)
+vim.keymap.set('n', 'sg', '<C-w><CR><C-w>=', opts)
 vim.keymap.set('n', 'st', '<C-w><CR><C-w>T', opts)
 vim.keymap.set('n', 'p', preview_popup, opts)
 vim.keymap.set('n', 'P', preview_split, opts)

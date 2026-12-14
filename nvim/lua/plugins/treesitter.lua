@@ -10,14 +10,17 @@ local bigfile = function(bufnr)
 end
 
 vim.api.nvim_create_autocmd("FileType", {
-	group = vim.api.nvim_create_augroup("code_edit", { clear = true }),
+	group = vim.api.nvim_create_augroup("treesitter_code", { clear = true }),
 	pattern = FiletypeCode,
 	callback = function(event)
 		if not bigfile(event.buf) then
 			pcall(vim.treesitter.start, event.buf)
 		end
-		vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-		vim.bo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+		-- c/cpp use cindent (see config/autocmds.lua); indentexpr would override it
+		if not vim.tbl_contains({ "c", "cpp" }, event.match) then
+			vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+		end
+		vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 	end,
 })
 
@@ -176,8 +179,6 @@ return {
 			end
 
 			vim.o.foldcolumn = "1" -- '0' is not bad
-			vim.o.foldlevel = 99 -- Using ufo provider need a large value, feel free to decrease the value
-			vim.o.foldlevelstart = 99
 			vim.o.foldenable = true
 
 			vim.keymap.set("n", "K", function()
