@@ -162,6 +162,7 @@ vim.opt.virtualedit = "block"
 
 vim.opt.smoothscroll = true
 vim.opt.spelllang = { 'en' }
+vim.opt.spelloptions:append('camel')
 
 -- setup grep parameters and format
 if vim.fn.executable("rg") == 1 then

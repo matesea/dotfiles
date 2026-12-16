@@ -56,7 +56,6 @@ return {
 					set = rm.set,
 				}):map("<leader>um")
 			end
-			vim.opt_local.wrap = true
 			rm.setup({
 				-- keep table rendered while the cursor is on them
 				anti_conceal = {
