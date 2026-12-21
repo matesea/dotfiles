@@ -14,11 +14,11 @@ end
 
 -- Terminal Mappings
 local function term_nav(dir)
-	---@param self snacks.terminal
-	return function(self)
-		return self:is_floating() and "<c-" .. dir .. ">" or vim.schedule(function()
-			vim.cmd.wincmd(dir)
+	return function()
+		vim.schedule(function()
+			require("config.tmux_nav").go(dir)
 		end)
+		return ""
 	end
 end
 

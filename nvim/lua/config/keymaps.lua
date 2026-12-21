@@ -68,7 +68,7 @@ end, { desc = "Quickfix List" })
 if vim.env.TMUX then
 	-- split tmux window vertically or horizontally based on file path in current window
 	-- inspired by gtfo.vim, only support tmux 1.6+
-	vim.keymap.set("n", "<leader>ts", function()
+	vim.keymap.set("n", "<leader>tg", function()
 		vim.fn.system({ "tmux", "split-window", "-v", "-c", vim.fn.expand("%:p:h") })
 	end, { desc = "Split TMUX Window Vertically" })
 	vim.keymap.set("n", "<leader>tv", function()

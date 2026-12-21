@@ -93,6 +93,25 @@ local specs = {
 			cli = {
 				win = {
 					layout = "float",
+					-- In a float, sidekick sends the raw <c-hjkl> key to the CLI tool.
+					-- Go to the sibling tmux pane instead.
+					keys = (function()
+						local keys = {}
+						for name, dir in pairs({ nav_left = "h", nav_down = "j", nav_up = "k", nav_right = "l" }) do
+							keys[name] = {
+								"<c-" .. dir .. ">",
+								function()
+									vim.schedule(function()
+										require("config.tmux_nav").go(dir)
+									end)
+									return ""
+								end,
+								expr = true,
+								desc = "navigate to the " .. dir .. " window or tmux pane",
+							}
+						end
+						return keys
+					end)(),
 					-- Dim the rest of the editor while the floating agent window is open.
 					-- sidekick has no native backdrop option, so draw a full-screen
 					-- blended float just below the terminal float (default zindex 50).
