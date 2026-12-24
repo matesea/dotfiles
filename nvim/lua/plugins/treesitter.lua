@@ -103,7 +103,7 @@ return {
 				desc = "Previous Function Start",
 			},
 			{
-				"]s",
+				"]c",
 				mode = { "n", "x", "o" },
 				function()
 					require("nvim-treesitter-textobjects.move").goto_next_start(
@@ -112,7 +112,7 @@ return {
 				desc = "Next Class Start",
 			},
 			{
-				"[s",
+				"[c",
 				mode = { "n", "x", "o" },
 				function()
 					require("nvim-treesitter-textobjects.move").goto_previous_start(

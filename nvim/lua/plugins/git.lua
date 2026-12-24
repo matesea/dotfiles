@@ -66,8 +66,28 @@ return {
 		event = "VeryLazy",
 		keys = {
 			-- stylua: ignore start
-			{ "]c",          remap = true,                                                   desc = "Next Hunk" },
-			{ "[c",          remap = true,                                                   desc = "Previous Hunk" },
+			{
+				"]h",
+				function()
+					if vim.wo.diff then
+						vim.cmd.normal({ vim.v.count1 .. ']c', bang = true })
+					else
+						require('gitsigns').nav_hunk('next')
+					end
+				end, desc = "Next Hunk"
+			},
+			{
+				"[h",
+				function()
+					if vim.wo.diff then
+						vim.cmd.normal({ vim.v.count1 .. '[c', bang = true })
+					else
+						require('gitsigns').nav_hunk('prev')
+					end
+				end, desc = "Prev Hunk"
+			},
+			{ "]H",          function() require('gitsigns').nav_hunk('last') end,            desc = "Last Hunk" },
+			{ "[H",          function() require('gitsigns').nav_hunk('first') end,           desc = "First Hunk" },
 			{ "<leader>ghr", function() require("gitsigns").reset_hunk() end,                mode = { "n", "x" },   desc = "Reset Hunk", },
 			{ "<leader>ghb", function() require("gitsigns").blame_line({ full = true }) end, desc = "Blame Line", },
 			{ "<leader>ghB", function() require("gitsigns").blame() end,                     desc = "Blame Buffer", },
@@ -82,22 +102,6 @@ return {
 					local function map(mode, l, r, desc)
 						vim.keymap.set(mode, l, r, { buffer = bufnr, desc = desc, silent = true })
 					end
-
-					map("n", "]c", function()
-						if vim.wo.diff then
-							vim.cmd.normal({ "]c", bang = true })
-						else
-							gs.nav_hunk("next")
-						end
-					end, "Next Hunk")
-
-					map("n", "[c", function()
-						if vim.wo.diff then
-							vim.cmd.normal({ "[c", bang = true })
-						else
-							gs.nav_hunk("prev")
-						end
-					end, "Prev Hunk")
 
 					-- Actions
 					map({ "n", "x" }, "<leader>ghs", ":Gitsigns stage_hunk<CR>", "Stage Hunk")

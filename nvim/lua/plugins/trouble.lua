@@ -24,7 +24,7 @@ return {
 			map('<leader>xS', '<cmd>Trouble lsp toggle<CR>', 'LSP references/definitions/... (Trouble)')
 			-- stylua: ignore end
 
-			map("[t", function()
+			map("[q", function()
 				if package.loaded["trouble"] and require("trouble").is_open() then
 					require("trouble").prev({ skip_groups = true, jump = true })
 				else
@@ -35,7 +35,7 @@ return {
 				end
 			end, "Previous Trouble/Quickfix Item")
 
-			map("]t", function()
+			map("]q", function()
 				if package.loaded["trouble"] and require("trouble").is_open() then
 					require("trouble").next({ skip_groups = true, jump = true })
 				else
