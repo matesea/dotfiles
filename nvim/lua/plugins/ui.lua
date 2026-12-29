@@ -89,10 +89,12 @@ return {
 			vim.g.tmux_navigator_no_mappings = true
 		end,
 		keys = {
+			-- stylua: ignore start
 			{ "<c-h>", function() require("config.tmux_nav").go("h") end, mode = { "n", "t" }, desc = "Go to Left Window" },
 			{ "<c-j>", function() require("config.tmux_nav").go("j") end, mode = { "n", "t" }, desc = "Go to Down Window" },
 			{ "<c-k>", function() require("config.tmux_nav").go("k") end, mode = { "n", "t" }, desc = "Go to Upper Window" },
 			{ "<c-l>", function() require("config.tmux_nav").go("l") end, mode = { "n", "t" }, desc = "Go to Right Window" },
+			-- stylua: ignore end
 		},
 	},
 
@@ -100,26 +102,41 @@ return {
 	{
 		"b0o/incline.nvim",
 		event = "VeryLazy",
-		opts = {
-			window = {
-				margin = { vertical = 0, horizontal = 1 },
-			},
-			hide = {
-				cursorline = "smart",
-			},
-			render = function(props)
-				local filename = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(props.buf), ":t")
-				if vim.bo[props.buf].modified then
-					filename = "[+] " .. filename
-				end
+		config = function()
+			local incline = require("incline")
+			local opts = {
+				window = {
+					margin = { vertical = 0, horizontal = 1 },
+				},
+				hide = {
+					cursorline = "smart",
+				},
+				render = function(props)
+					local filename = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(props.buf), ":t")
+					if vim.bo[props.buf].modified then
+						filename = "[+] " .. filename
+					end
 
-				local icon, hl = MiniIcons.get("file", filename)
-				return { { icon, group = hl }, { " " }, { filename } }
-			end,
-			ignore = {
-				filetypes = { "gitcommit" },
-			},
-		},
+					local icon, hl = MiniIcons.get("file", filename)
+					return { { icon, group = hl }, { " " }, { filename } }
+				end,
+				ignore = {
+					filetypes = { "gitcommit" },
+				},
+			}
+			incline.setup(opts)
+			if _G.Snacks then
+				Snacks.toggle({
+					name = "Toggle Incline",
+					get = function()
+						return require("incline").is_enabled()
+					end,
+					set = function()
+						require("incline").toggle()
+					end,
+				}):map("<leader>uI")
+			end
+		end,
 	},
 
 	-- reposition cmdline as centered floating window
