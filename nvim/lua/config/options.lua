@@ -35,9 +35,8 @@ vim.opt.mouse = ""
 
 vim.opt.breakindent = true
 
--- iwhite: ignore changes in amount of white space
+-- whitespace changes stay visible; use `:set diffopt+=iwhite` for noisy diffs
 vim.opt.diffopt:append({
-	"iwhite",
 	"indent-heuristic",
 	"algorithm:patience",
 	"context:999999",
