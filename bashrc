@@ -140,13 +140,6 @@ if command -v fzf >/dev/null 2>&1; then
     alias zf='zd -f'
 fi
 
-if [ -f "${dotfiles}/ignore" ] ; then
-    alias rg="rg --ignore-file ${dotfiles}/ignore --smart-case"
-    alias ag="ag --path-to-ignore ${dotfiles}/ignore"
-else
-    alias rg="rg --smart-case"
-fi
-
 # compress a directory into <dir>.tar.gz, then remove the directory
 function targz() {
     local dir=${1%/}

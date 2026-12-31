@@ -50,6 +50,9 @@ return {
 			-- Git
 			{ "<leader>gc", "<cmd>FzfLua git_bcommits<CR>",     desc = "Git Log File" },
 			{ "<leader>gb", "<cmd>FzfLua git_blame<CR>",        desc = "Git Blame" },
+
+			-- change sub-directory with fzf
+			{ '<leader>zd', remap = true,                       desc = "FZF change directory" },
 			-- stylua: ignore end
 		},
 		config = function()
@@ -129,6 +132,21 @@ return {
 			}
 
 			fzf_lua.setup(fzf_lua_table)
+
+			-- change directory with fzf
+			vim.keymap.set("n", "<leader>zd", function()
+				require("fzf-lua").fzf_exec("fd --type d", {
+					prompt = "Dirs> ",
+					actions = {
+						["default"] = function(selected)
+							if selected[1] then
+								vim.cmd("cd " .. vim.fn.fnameescape(selected[1]))
+								print("Changed directory to: " .. selected[1])
+							end
+						end,
+					},
+				})
+			end, { desc = "FZF change directory" })
 		end,
 	},
 }
